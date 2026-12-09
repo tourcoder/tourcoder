@@ -49,79 +49,20 @@ sudo chmod 600 /home/nerdone/.ssh/authorized_keys
 
 这样，才能让 nerdone 用户通过默认的 .pem 文件登录，当然，也可以自行为 nerdone 用户创建一个登录的密钥文件。
 
-- 常用工具
+日常工具改成了 [yeci.org](https://yeci.org)，开箱即用，还包含了 AI Agent。
 
-  - Podman: 直接通过命令 `sudo apt install podman -y` 安装，比起 Docker，我现在基本用它。如果喜欢 Docker，可以通过 [Dockerman](https://github.com/tourcoder/dockerman) 安装。
-		
-  - Git：直接通过命令 `sudo apt install git -y` 安装。
- 
-  - Pidan: Git helper，安装方式在 [https://github.com/Pidan/pidan](https://github.com/Pidan/pidan)。
-	
-  - Go：通过 [glv](https://github.com/glv-go/glv) 安装。
-	
-  - NodeJS：通过 [fnm](https://fnm.vercel.app) 安装，之前长时间用 nvm，但现在转到 fnm 了，它更好。
-	
-  - ZSH 和 ohmyzsh
-	
-  安装 ZSH，并查看版本
-		
-  ```
-  sudo apt install zsh -y
-  zsh --version
-  ```
-		
-  将 zsh 设置为登录默认的 shell
-		
-  ```
-  whereis zsh
-  sudo usermod -s /usr/bin/zsh $(whoami) //macOS: sudo chsh -s /bin/zsh $(whoami)
-  echo $SHELL
-  ```
-		
-  安装 ohmyzsh
-		
-  ```
-  sh -c "$(curl -fsSL https://raw.github.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
-  ```
-		
-  更新 ohmyzsh
-		
-  ```
-  omz update
-  ```
-		
-  中文乱码问题，在 `~/.zshrc` 中增加
-		
-  ```
-  export LC_ALL=en_US.UTF-8
-  export LANG=en_US.UTF-8
-  ```
-		
-  主题是我做的一个简单的主题 [larn](https://github.com/tourcoder/larn.zsh-theme)，进入 `~/.oh-my-zsh/themes`，将 larn 主题添加进去，最后编辑 `~/.zshrc`，将里面的 `ZSH_THEME` 后面的值改成 `larn`。
+另外，省得每次去配置 vps 的端口，安装了 Caddy Server 反代，比如
 
-  - nvim，lazy.vim 和主题
-
-  nvim 的安装可以看官方 GitHub 上的[安装指南](https://github.com/neovim/neovim/blob/master/INSTALL.md)
-
-  lazy.vim 的安装可以看官方 GitHub 上的[安装指南](https://github.com/folke/lazy.nvim)
-
-  我也写了一个小主题 [larn](https://github.com/tourcoder/larn.nvim)
+```
+http://nerdone.xyz {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:8070 {
+		header_up X-Real-IP {http.request.header.CF-Connecting-IP}
+	}
+}
+```
 		 
 这基本就是我的开发机 Nerd 的配置情况。
-
-### 随身带的开发机
-
-最近在学习做一些前端的东西，这玩意包太大了，搞得系统很乱，不能忍受，就在本地安装了个虚拟机，将和 npm 开发相关的项目都丢进去了。
-
-配置的东西和上面的开发机差不多。虚拟机用的是 [VirtualBox](https://www.virtualbox.org/) + [Debian](https://debian.org)。
-
-话说甲骨文这么多年没有把 VirtualBox 变成收费项目，也是佩服的。用 Debian 是因为我太喜欢它了。
-
-另外系统还要设置的东西有两个
-
-一个是使用账户 `su -` 进去后，在 `/etc/sudoers` 里给当前用户增加个 sudo 的权限。
-
-另外一个是共享文件夹，在 macOS 中在要共享的文件夹属性里修改成共享，然后在 VirtualBox 里设置共享文件夹指向这个文件夹，设置完后重启下虚拟机。最后进入系统后，用命令 `sudo mount -t vboxsf 共享的文件夹名 /mnt` 即可将内容挂载到 `/mnt` 下。
 
 ### MacBook Pro
 
